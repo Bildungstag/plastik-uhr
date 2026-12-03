@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plastik-Uhr – wie viel Plastik gerade ins Meer gelangt</title>
+<meta name="description" content="Live-Zähler: So viel Plastik und Mikroplastik gelangt seit dem Start in die Weltmeere und in die Umwelt – und so viel Plastik wird produziert.">
+<meta name="theme-color" content="#041c32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z' fill='%2300c2d1'/%3E%3Ccircle cx='26' cy='42' r='4' fill='%23ff6b4a'/%3E%3Ccircle cx='38' cy='36' r='2.5' fill='%23ffd166'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#041c32; --deep:#06294a; --sea:#0b4a74; --teal:#00c2d1; --foam:#e9f7fa;
+  --coral:#ff6b4a; --sun:#ffd166; --text:#0d2236; --muted:#5b7186; --card:#ffffff;
+  --radius:18px;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--foam);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Kopfzeile */
+header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(4,28,50,.92);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;letter-spacing:.02em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;font-weight:600;font-size:.95rem;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--teal)}
+@media(max-width:760px){.nav ul{display:none}}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;color:#fff;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#0d5e8c 0%,var(--deep) 45%,var(--navy) 100%);
+  display:flex;flex-direction:column;justify-content:center;padding:110px 0 170px}
+#partikel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.eyebrow{display:inline-block;padding:6px 16px;border:1px solid rgba(0,194,209,.5);border-radius:999px;
+  color:var(--teal);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(1.6rem,3.6vw,2.7rem);font-weight:800;line-height:1.2;margin:22px auto 8px;max-width:1000px}
+.hero .since{color:#b9d6ea;font-size:1.05rem}
+.counter{margin:34px 0 6px;font-weight:800;line-height:1;font-size:clamp(3.2rem,11vw,8.5rem);letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff 30%,#9fe9f0);-webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap}
+.counter small{font-size:.32em;font-weight:700;-webkit-text-fill-color:var(--teal);margin-left:.25em}
+.sub{font-size:1.15rem;color:#d4e7f3}
+.sub strong{color:var(--sun)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.btn{font:inherit;font-weight:700;font-size:.95rem;border:0;cursor:pointer;border-radius:999px;padding:13px 26px;
+  transition:transform .15s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--teal);color:var(--navy)}
+.btn-primary:hover{background:#3ee0eb}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+.btn[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:none}
+.waves{position:absolute;left:0;bottom:-2px;width:100%;height:150px;z-index:1}
+.waves use{animation:wave 18s linear infinite}
+.waves use:nth-of-type(1){animation-duration:22s;fill:rgba(233,247,250,.18)}
+.waves use:nth-of-type(2){animation-duration:15s;animation-delay:-4s;fill:rgba(233,247,250,.35)}
+.waves use:nth-of-type(3){animation-duration:11s;animation-delay:-2s;fill:var(--foam)}
+@keyframes wave{from{transform:translateX(-90px)}to{transform:translateX(85px)}}
+
+/* Abschnitte */
+section{padding:90px 0}
+.kicker{color:var(--sea);font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;margin:10px 0 14px;color:var(--navy)}
+.lead{color:var(--muted);font-size:1.1rem;max-width:720px}
+
+.grid{display:grid;gap:22px;margin-top:44px;grid-template-columns:repeat(3,1fr)}
+.grid .highlight{grid-column:span 2}
+.grid .highlight .val{font-size:clamp(2.4rem,5vw,3.6rem)}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.grid .highlight{grid-column:auto}}
+.card{background:var(--card);border-radius:var(--radius);padding:28px 26px 24px;position:relative;overflow:hidden;
+  box-shadow:0 10px 30px rgba(6,41,74,.08);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(6,41,74,.14)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--accent,var(--teal))}
+.card .icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent,var(--teal)) 14%,#fff);margin-bottom:16px}
+.card .icon svg{width:26px;height:26px;stroke:var(--accent,var(--teal));fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.02rem;color:var(--navy);line-height:1.35;min-height:2.7em}
+.card .val{font-size:clamp(1.9rem,3vw,2.4rem);font-weight:800;color:var(--navy);margin:12px 0 2px;line-height:1.1;white-space:nowrap}
+.card .val small{font-size:.5em;color:var(--muted);font-weight:700;margin-left:4px}
+.card .rate{font-size:.88rem;color:var(--muted)}
+.card .src{display:block;margin-top:14px;padding-top:12px;border-top:1px solid #e6eef4;font-size:.78rem;color:var(--muted)}
+.card.highlight{background:linear-gradient(160deg,var(--deep),var(--sea));color:#fff}
+.card.highlight h3,.card.highlight .val{color:#fff}
+.card.highlight .rate,.card.highlight .src,.card.highlight .val small{color:#b9d6ea}
+.card.highlight .src{border-color:rgba(255,255,255,.15)}
+.card.highlight .icon{background:rgba(255,255,255,.12)}
+
+/* Vergleich */
+.compare{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.compare h2{color:#fff}
+.compare .lead{color:#b9d6ea}
+.stats{display:grid;gap:22px;margin-top:44px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.stat{border-left:4px solid var(--teal);padding:6px 0 6px 20px}
+.stat .big{font-size:clamp(1.8rem,3vw,2.3rem);font-weight:800;line-height:1.15;white-space:nowrap}
+.stat p{color:#b9d6ea;font-size:.95rem}
+.stat:nth-child(2){border-color:var(--sun)}
+.stat:nth-child(3){border-color:var(--coral)}
+.note{font-size:.8rem;color:#7f9bb3;margin-top:30px}
+
+/* Wissen */
+.split{display:grid;gap:50px;grid-template-columns:1.1fr 1fr;align-items:center;margin-top:20px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.facts{display:grid;gap:16px}
+.fact{display:flex;gap:16px;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 6px 20px rgba(6,41,74,.06)}
+.fact b{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:var(--navy);font-weight:800}
+.fact p{color:var(--muted);font-size:.97rem}
+.fact strong{color:var(--navy)}
+.bars{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 10px 30px rgba(6,41,74,.08)}
+.bars h3{color:var(--navy);margin-bottom:4px}
+.bars .cap{color:var(--muted);font-size:.85rem;margin-bottom:20px}
+.bar{margin-bottom:16px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:.92rem;font-weight:600;color:var(--navy);margin-bottom:6px}
+.bar .lbl span:last-child{color:var(--muted);font-weight:700}
+.bar .track{height:12px;background:#e6eef4;border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--sea));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+/* Quellen */
+.sources ol{margin:30px 0 0 20px;display:grid;gap:12px;color:var(--muted);max-width:900px}
+.sources a{color:var(--sea);font-weight:600}
+.method{margin-top:34px;background:#fff;border-left:5px solid var(--sun);border-radius:12px;padding:22px 24px;max-width:900px;color:var(--muted)}
+.method strong{color:var(--navy)}
+
+footer{background:var(--navy);color:#8fb0c8;padding:40px 0;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+/* Ausstellungsmodus: ?kiosk */
+body.kiosk header,body.kiosk main>section:not(.hero),body.kiosk footer,body.kiosk .controls{display:none}
+
+@media(prefers-reduced-motion:reduce){.waves use{animation:none}.bar .fill{transition:none}}
+</style>
+</head>
+<body>
+
+<header id="kopf">
+  <div class="wrap nav">
+    <a class="logo" href="#start">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z" fill="#00c2d1"/><circle cx="26" cy="42" r="4" fill="#ff6b4a"/><circle cx="38" cy="36" r="2.5" fill="#ffd166"/></svg>
+      Plastik-Uhr
+    </a>
+    <ul>
+      <li><a href="#zaehler">Zähler</a></li>
+      <li><a href="#vergleich">Vergleich</a></li>
+      <li><a href="#wissen">Mikroplastik</a></li>
+      <li><a href="#quellen">Quellen</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <canvas id="partikel" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow">Live-Zähler · Weltmeere</span>
+    <h1>So viel Plastik ist in die Weltmeere gelangt</h1>
+    <p class="since" id="seitText">seit Sie diese Seite geöffnet haben</p>
+    <div class="counter num" id="heroZahl" aria-live="off">0,000<small>Tonnen</small></div>
+    <p class="sub">davon <strong class="num" id="heroMikro">0 kg</strong> Mikroplastik · Laufzeit <span class="num" id="laufzeit">00:00:00</span></p>
+    <div class="controls" role="group" aria-label="Startzeitpunkt">
+      <button class="btn btn-primary" id="btnNeu">Zähler neu starten</button>
+      <button class="btn btn-ghost" id="btnJahr" aria-pressed="false">Seit 1. Januar</button>
+      <button class="btn btn-ghost" id="btnTeilen">Link mit Startzeit kopieren</button>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
+    <defs><path id="welle" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+    <use href="#welle" x="48" y="0"/><use href="#welle" x="48" y="3"/><use href="#welle" x="48" y="7"/>
+  </svg>
+</section>
+
+<section id="zaehler">
+  <div class="wrap">
+    <span class="kicker">Alle Zähler im Überblick</span>
+    <h2>Was seit dem Start passiert ist</h2>
+    <p class="lead">Jeder Zähler rechnet eine wissenschaftliche Jahresschätzung gleichmäßig auf die Sekunde herunter. Die Zahlen sind Größenordnungen, keine Messwerte.</p>
+
+    <div class="grid">
+      <article class="card highlight" style="--accent:var(--teal)">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M12 3v4"/></svg></div>
+        <h3>Plastik in die Weltmeere</h3>
+        <div class="val num" data-key="meer">0<small>t</small></div>
+        <div class="rate" data-rate="meer"></div>
+        <span class="src">11 Mio. t pro Jahr · Pew &amp; SYSTEMIQ [1]</span>
+      </article>
+      <article class="card" style="--accent:var(--coral)">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="1.6"/><circle cx="15" cy="5" r="1.1"/><circle cx="11" cy="12" r="2"/><circle cx="18" cy="13" r="1.4"/><circle cx="7" cy="18" r="1.2"/><circle cx="15" cy="19" r="1.8"/></svg></div>
+        <h3>Mikroplastik in die Weltmeere</h3>
+        <div class="val num" data-key="mikroMeer">0<small>t</small></div>
+        <div class="rate" data-rate="mikroMeer"></div>
+        <span class="src">1,5 Mio. t pro Jahr (primäres Mikroplastik) · IUCN [2]</span>
+      </article>
+      <article class="card" style="--accent:var(--sea)">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20V10l4 3V9l4 3V7l6 4v9"/><path d="M8 4c1.5 0 1.5 1.5 3 1.5S12.5 4 14 4"/></svg></div>
+        <h3>Plastik in die Umwelt insgesamt</h3>
+        <div class="val num" data-key="umwelt">0<small>t</small></div>
+        <div class="rate" data-rate="umwelt"></div>
+        <span class="src">22 Mio. t pro Jahr (Böden, Flüsse, Meere) · OECD [3]</span>
+      </article>
+      <article class="card" style="--accent:var(--sun)">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v6"/><path d="M5 12h14"/><circle cx="8" cy="17" r="2.2"/><circle cx="16" cy="17" r="2.2"/><circle cx="12" cy="9" r="1.2"/></svg></div>
+        <h3>Mikroplastik in die Umwelt insgesamt</h3>
+        <div class="val num" data-key="mikroUmwelt">0<small>t</small></div>
+        <div class="rate" data-rate="mikroUmwelt"></div>
+        <span class="src">≈ 2,6 Mio. t pro Jahr (12 % der 22 Mio. t) · OECD [3]</span>
+      </article>
+      <article class="card" style="--accent:#8a63d2">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 21h20"/><path d="M4 21V11l5 3v-3l5 3v-3l5 3v7"/><path d="M17 11V4h3v10"/></svg></div>
+        <h3>Neu produziertes Plastik</h3>
+        <div class="val num" data-key="produktion">0<small>t</small></div>
+        <div class="rate" data-rate="produktion"></div>
+        <span class="src">430,9 Mio. t im Jahr 2024 · Plastics Europe [4]</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="vergleich">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--teal)">Zum Vorstellen</span>
+    <h2>Was das für das Meer bedeutet</h2>
+    <p class="lead">Das Plastik, das seit dem Start in die Weltmeere gelangt ist, umgerechnet:</p>
+    <div class="stats">
+      <div class="stat"><div class="big num" id="vFlaschen">0</div><p>PET-Flaschen à 25 g</p></div>
+      <div class="stat"><div class="big num" id="vLkw">0</div><p>Müllwagen-Ladungen à 10 t</p></div>
+      <div class="stat"><div class="big num" id="vProSek">0 kg</div><p>Plastik pro Sekunde, rund um die Uhr</p></div>
+    </div>
+    <p class="note">Umrechnung auf dieser Seite: 25 g pro 1-Liter-PET-Flasche und 10 t pro Müllwagen sind runde Richtwerte zur Veranschaulichung.</p>
+  </div>
+</section>
+
+<section id="wissen">
+  <div class="wrap">
+    <span class="kicker">Hintergrund</span>
+    <h2>Was ist Mikroplastik?</h2>
+    <div class="split">
+      <div class="facts">
+        <div class="fact"><b>1</b><p><strong>Kleiner als 5 Millimeter.</strong> So werden Plastikteilchen bezeichnet, die oft mit bloßem Auge kaum zu sehen sind.</p></div>
+        <div class="fact"><b>2</b><p><strong>Primäres Mikroplastik</strong> entsteht schon klein, zum Beispiel als Reifenabrieb oder als Fasern beim Waschen von Kunstfasern.</p></div>
+        <div class="fact"><b>3</b><p><strong>Sekundäres Mikroplastik</strong> entsteht, wenn größere Teile wie Tüten oder Flaschen durch Sonne, Wellen und Reibung zerfallen.</p></div>
+        <div class="fact"><b>4</b><p><strong>Es bleibt.</strong> Ist Mikroplastik einmal im Meer, lässt es sich praktisch nicht mehr herausholen.</p></div>
+      </div>
+      <div class="bars">
+        <h3>Woher primäres Mikroplastik im Meer stammt</h3>
+        <p class="cap">Anteile weltweit, IUCN-Studie 2017 [2]; „Sonstige“ ist der Rest auf 100 %</p>
+        <div class="bar"><div class="lbl"><span>Waschen synthetischer Textilien</span><span>34,8 %</span></div><div class="track"><div class="fill" data-w="34.8"></div></div></div>
+        <div class="bar"><div class="lbl"><span>Reifenabrieb</span><span>28,3 %</span></div><div class="track"><div class="fill" data-w="28.3"></div></div></div>
+        <div class="bar"><div class="lbl"><span>Stadtstaub</span><span>24,2 %</span></div><div class="track"><div class="fill" data-w="24.2"></div></div></div>
+        <div class="bar"><div class="lbl"><span>Sonstige (Straßenmarkierungen, Schiffsanstriche, Pellets)</span><span>10,7 %</span></div><div class="track"><div class="fill" data-w="10.7"></div></div></div>
+        <div class="bar"><div class="lbl"><span>Kosmetik (Mikroperlen)</span><span>2 %</span></div><div class="track"><div class="fill" data-w="2"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sources" id="quellen">
+  <div class="wrap">
+    <span class="kicker">Transparenz</span>
+    <h2>Quellen und Berechnung</h2>
+    <ol>
+      <li>The Pew Charitable Trusts &amp; SYSTEMIQ (2020): <a href="https://www.pewtrusts.org/en/research-and-analysis/articles/2020/07/23/breaking-the-plastic-wave-top-findings" target="_blank" rel="noopener">Breaking the Plastic Wave</a>. Etwa 11 Mio. t Plastikmüll gelangen jährlich ins Meer.</li>
+      <li>Boucher, J. &amp; Friot, D. (2017): <a href="https://www.iucn.org/content/primary-microplastics-oceans" target="_blank" rel="noopener">Primary Microplastics in the Oceans</a>. IUCN. Zentrales Szenario: 1,5 Mio. t primäres Mikroplastik pro Jahr.</li>
+      <li>OECD (2022): <a href="https://www.oecd.org/en/publications/global-plastics-outlook_de747aef-en/full-report/component-7.html" target="_blank" rel="noopener">Global Plastics Outlook</a>. Für 2019: 22 Mio. t Plastik gelangten in die Umwelt, davon 12 % Mikroplastik.</li>
+      <li>Plastics Europe (2025): <a href="https://plasticseurope.org/?p=12123" target="_blank" rel="noopener">Plastics – the fast Facts 2025</a>. Weltweite Kunststoffproduktion 2024: 430,9 Mio. t.</li>
+    </ol>
+    <div class="method">
+      <strong>So rechnet die Uhr:</strong> Jahreswert ÷ 31.557.600 Sekunden (ein durchschnittliches Jahr) × vergangene Sekunden seit dem Start.
+      <br><br>
+      <strong>Wichtig:</strong> Die Studien schätzen unterschiedlich und messen nicht dasselbe. Für die Menge, die ins Meer gelangt, nennt die OECD für 2019 nur 1,7 Mio. t, Pew dagegen 11 Mio. t. Die Werte stammen aus verschiedenen Jahren und lassen sich nicht addieren. Die Uhr zeigt deshalb Größenordnungen.
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Plastik-Uhr · ein Bildungsprojekt</span>
+    <span>Keine Cookies, kein Tracking. Die Startzeit wird nur in Ihrem Browser gespeichert.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var JAHR_S = 31557600; // 365,25 Tage
+  // Jahreswerte in Tonnen (Quellen siehe Seite)
+  var RATEN = {
+    meer:        11e6,    // Pew 2020
+    mikroMeer:   1.5e6,   // IUCN 2017
+    umwelt:      22e6,    // OECD 2022 (Daten 2019)
+    mikroUmwelt: 2.64e6,  // OECD 2022: 12 % von 22 Mt
+    produktion:  430.9e6  // Plastics Europe 2025 (Daten 2024)
+  };
+  var proSek = {};
+  for (var k in RATEN) proSek[k] = RATEN[k] / JAHR_S;
+
+  var params = new URLSearchParams(location.search);
+  if (params.has("kiosk")) document.body.classList.add("kiosk");
+
+  var SPEICHER = "plastikuhr-start";
+  var start, modus = "eigen";
+
+  function jahresbeginn(){ var d = new Date(); return new Date(d.getFullYear(), 0, 1).getTime(); }
+
+  function startLaden(){
+    var p = params.get("start");
+    if (p === "jahr") { modus = "jahr"; return jahresbeginn(); }
+    if (p && !isNaN(Date.parse(p))) return Date.parse(p);
+    if (p && /^\d{12,}$/.test(p)) return +p;
+    try { var s = localStorage.getItem(SPEICHER); if (s === "jahr") { modus = "jahr"; return jahresbeginn(); } if (s) return +s; } catch(e){}
+    var jetzt = Date.now();
+    try { localStorage.setItem(SPEICHER, String(jetzt)); } catch(e){}
+    return jetzt;
+  }
+  start = startLaden();
+
+  var f0 = new Intl.NumberFormat("de-DE",{maximumFractionDigits:0});
+  function fmt(n, st){ return n.toLocaleString("de-DE",{minimumFractionDigits:st,maximumFractionDigits:st}); }
+  function zweistellig(n){ return (n<10?"0":"")+n; }
+
+  function seitText(){
+    var el = document.getElementById("seitText");
+    var d = new Date(start);
+    if (modus === "jahr") el.textContent = "seit dem 1. Januar " + d.getFullYear();
+    else el.textContent = "seit dem Start am " + d.toLocaleDateString("de-DE") + " um " + d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}) + " Uhr";
+    document.getElementById("btnJahr").setAttribute("aria-pressed", modus === "jahr" ? "true" : "false");
+  }
+
+  // Tonnen sinnvoll darstellen: kleine Werte in kg, große in t
+  function menge(t){
+    if (t < 1) return { z: fmt(t*1000, 1), e: "kg" };
+    if (t < 1000) return { z: fmt(t, 3), e: "t" };
+    if (t < 1e6) return { z: fmt(t, 1), e: "t" };
+    return { z: f0.format(t), e: "t" };
+  }
+
+  var karten = document.querySelectorAll("[data-key]");
+  karten.forEach(function(el){
+    var k = el.getAttribute("data-key");
+    var r = document.querySelector('[data-rate="'+k+'"]');
+    var ps = proSek[k];
+    r.textContent = ps < 1 ? "≈ " + fmt(ps*1000, 1) + " kg pro Sekunde" : "≈ " + fmt(ps, 1) + " t pro Sekunde";
+  });
+  document.getElementById("vProSek").textContent = f0.format(proSek.meer*1000) + " kg";
+
+  var heroZahl = document.getElementById("heroZahl"),
+      heroMikro = document.getElementById("heroMikro"),
+      laufzeit = document.getElementById("laufzeit"),
+      vFlaschen = document.getElementById("vFlaschen"),
+      vLkw = document.getElementById("vLkw");
+
+  function tick(){
+    var s = Math.max(0, (Date.now() - start) / 1000);
+    var meer = proSek.meer * s;
+    var nachk = meer < 1000 ? 3 : (meer < 1e6 ? 1 : 0);
+    heroZahl.innerHTML = fmt(meer, nachk) + "<small>Tonnen</small>";
+    var mm = menge(proSek.mikroMeer * s);
+    heroMikro.textContent = mm.z + " " + mm.e;
+    var ganz = Math.floor(s), tg = Math.floor(ganz/86400), h = Math.floor(ganz%86400/3600), m = Math.floor(ganz%3600/60), sek = ganz%60;
+    laufzeit.textContent = (tg ? tg + " Tg. " : "") + zweistellig(h) + ":" + zweistellig(m) + ":" + zweistellig(sek);
+    karten.forEach(function(el){
+      var w = menge(proSek[el.getAttribute("data-key")] * s);
+      el.innerHTML = w.z + "<small>" + w.e + "</small>";
+    });
+    vFlaschen.textContent = f0.format(meer * 1000 / 0.025);
+    vLkw.textContent = fmt(meer / 10, meer < 1000 ? 1 : 0);
+    requestAnimationFrame(tick);
+  }
+
+  document.getElementById("btnNeu").addEventListener("click", function(){
+    start = Date.now(); modus = "eigen";
+    try { localStorage.setItem(SPEICHER, String(start)); } catch(e){}
+    history.replaceState(null, "", location.pathname + (params.has("kiosk") ? "?kiosk" : ""));
+    seitText();
+  });
+  document.getElementById("btnJahr").addEventListener("click", function(){
+    modus = "jahr"; start = jahresbeginn();
+    try { localStorage.setItem(SPEICHER, "jahr"); } catch(e){}
+    seitText();
+  });
+  document.getElementById("btnTeilen").addEventListener("click", function(){
+    var url = location.origin + location.pathname + "?start=" + (modus === "jahr" ? "jahr" : new Date(start).toISOString());
+    var b = this, alt = b.textContent;
+    function ok(){ b.textContent = "Link kopiert ✓"; setTimeout(function(){ b.textContent = alt; }, 2000); }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, function(){ prompt("Link:", url); });
+    else prompt("Link:", url);
+  });
+
+  // Kopfzeile beim Scrollen einfärben
+  var kopf = document.getElementById("kopf");
+  addEventListener("scroll", function(){ kopf.classList.toggle("solid", scrollY > 40); }, {passive:true});
+
+  // Balken animieren, sobald sichtbar
+  var fills = document.querySelectorAll(".fill");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.style.width = (e.target.getAttribute("data-w")*100/34.8) + "%"; io.unobserve(e.target);} }); }, {threshold:.3});
+    fills.forEach(function(f){ io.observe(f); });
+  } else fills.forEach(function(f){ f.style.width = (f.getAttribute("data-w")*100/34.8) + "%"; });
+
+  // Schwebende Partikel im Hero
+  var cv = document.getElementById("partikel"), cx = cv.getContext("2d"), teile = [], W, H;
+  var farben = ["#00c2d1","#ff6b4a","#ffd166","#ffffff","#9fe9f0"];
+  var ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function groesse(){
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.round(W*H/9000); teile = [];
+    for (var i=0;i<n;i++) teile.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,v:Math.random()*.25+.05,d:Math.random()*Math.PI*2,c:farben[i%farben.length],a:Math.random()*.5+.15});
+  }
+  function malen(){
+    cx.clearRect(0,0,W,H);
+    for (var i=0;i<teile.length;i++){
+      var p = teile[i];
+      if (!ruhig){ p.y -= p.v; p.d += .01; p.x += Math.sin(p.d)*.25; if (p.y < -5){ p.y = H+5; p.x = Math.random()*W; } }
+      cx.globalAlpha = p.a; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,Math.PI*2); cx.fill();
+    }
+    if (!ruhig) requestAnimationFrame(malen);
+  }
+  addEventListener("resize", function(){ groesse(); if (ruhig) malen(); });
+  groesse(); malen();
+
+  seitText(); tick();
+})();
+</script>
+</body>
+</html>
