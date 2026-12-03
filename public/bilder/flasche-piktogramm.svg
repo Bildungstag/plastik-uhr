@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 48">
+  <!-- Piktogramm einer liegenden PET-Flasche (eigene Zeichnung) -->
+  <rect x="6" y="14" width="12" height="20" rx="3" fill="#4badd0"/>
+  <rect x="17" y="15.5" width="4" height="17" rx="1.2" fill="#ffffff"/>
+  <path fill="#ffffff" d="M20 17 H28 C34 17 37 5 48 5 H110 Q119 5 119 14 V34 Q119 43 110 43 H48 C37 43 34 31 28 31 H20 Z"/>
+  <rect x="62" y="5" width="34" height="38" fill="#4badd0"/>
+  <rect x="62" y="5" width="34" height="5" fill="#ffffff" opacity=".35"/>
+  <rect x="50" y="12" width="7" height="3.5" rx="1.75" fill="#4badd0" opacity=".35"/>
+  <rect x="104" y="12" width="3" height="24" rx="1.5" fill="#4badd0" opacity=".3"/>
+  <rect x="110" y="12" width="3" height="24" rx="1.5" fill="#4badd0" opacity=".3"/>
+</svg>
