@@ -77,8 +77,6 @@ a{color:var(--sea);font-weight:600}
       <label for="titel">Unterzeile auf dem Fernseher <small>(optional, sonst automatisch „seit dem …“)</small></label>
       <input type="text" id="titel" maxlength="140" placeholder="z. B. seit Eröffnung der Ausstellung am 5. Dezember">
       <p class="vorschau" id="vorschau"></p>
-      <label for="pw">Passwort</label>
-      <input type="password" id="pw" required autocomplete="current-password">
       <div class="knoepfe">
         <button type="submit" class="haupt" id="speichern">Speichern</button>
         <button type="button" class="neben" id="jetzt">Ab jetzt zählen</button>
@@ -142,23 +140,18 @@ a{color:var(--sea);font-weight:600}
   }
   ["datum","zeit","titel"].forEach(function(id){ $(id).addEventListener("input", vorschau); });
 
-  // Passwort auf diesem PC merken (nur im Browser dieses PCs)
-  try { $("pw").value = localStorage.getItem("plastikuhr-pw") || ""; } catch(e){}
 
   function meldung(text, ok){ var m = $("meldung"); m.textContent = text; m.className = "meldung " + (ok ? "ok" : "fehler"); }
 
   function speichern(dt){
     if (!dt) { meldung("Bitte ein gültiges Datum eingeben.", false); return; }
     if (dt.getTime() > Date.now() + 366*86400000) { meldung("Das Datum liegt mehr als ein Jahr in der Zukunft.", false); return; }
-    var pw = $("pw").value;
-    if (!pw) { meldung("Bitte das Passwort eingeben.", false); $("pw").focus(); return; }
     $("speichern").disabled = $("jetzt").disabled = true;
     fetch("/api/config", {method:"POST", headers:{"content-type":"application/json"},
-      body: JSON.stringify({start: dt.toISOString(), titel: $("titel").value.trim(), passwort: pw})})
+      body: JSON.stringify({start: dt.toISOString(), titel: $("titel").value.trim()})})
     .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
     .then(function(e){
       if (!e.ok) { meldung(e.j.fehler || "Speichern fehlgeschlagen.", false); return; }
-      try { localStorage.setItem("plastikuhr-pw", pw); } catch(x){}
       aktuell = e.j; anzeigen(); felderSetzen(e.j.start); vorschau();
       meldung("Gespeichert. Der Fernseher übernimmt das innerhalb einer Minute.", true);
     })
