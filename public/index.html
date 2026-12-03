@@ -23,7 +23,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--dunkel)}
-body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;cursor:none;user-select:none;-webkit-font-smoothing:antialiased}
+body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;user-select:none;-webkit-font-smoothing:antialiased}
+/* Mauszeiger nur ausblenden, wenn die Maus eine Weile ruht */
+body.ruhig, body.ruhig *{cursor:none !important}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 
 /* Hintergrund: Wasser-Video wie auf h2org.de, abgedunkelt */
@@ -281,6 +283,17 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
   // Bildschirm wach halten, wo der Browser das kann
   function wach(){ if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(function(){}); }
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) wach(); });
+  // Mauszeiger: bei Bewegung sichtbar, nach 3 s Ruhe wieder aus (für den Fernseher)
+  var mausTimer = null;
+  function mausBewegt(){
+    document.body.classList.remove("ruhig");
+    clearTimeout(mausTimer);
+    mausTimer = setTimeout(function(){ document.body.classList.add("ruhig"); }, 3000);
+  }
+  document.addEventListener("mousemove", mausBewegt);
+  document.addEventListener("mousedown", mausBewegt);
+  mausBewegt();
+
   // Vollbild (ohne Adressleiste/Tabs): Browser erlauben das nur nach einer Eingabe,
   // daher beim ersten Tastendruck auf der Fernbedienung bzw. Klick einschalten.
   function vollbild(ev){
