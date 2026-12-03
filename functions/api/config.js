@@ -1,8 +1,10 @@
 // Einstellungen der Plastik-Uhr (Zählweise, Startzeitpunkt, Unterzeile).
 // modus "taeglich" (Standard): jeden Tag ab 0:00 Uhr neu · modus "fest": ab festem Startzeitpunkt
 // GET  /api/config  -> aktuelle Einstellung (öffentlich, der Fernseher liest sie)
-// POST /api/config  -> neue Einstellung speichern (nur mit Passwort)
+// POST /api/config  -> neue Einstellung speichern (nur angemeldet: Cookie der Einstellungsseite oder Feld passwort)
 // Speicher: Cloudflare KV, Bindung CONFIG. Passwort: Secret ADMIN_PASSWORT.
+
+import { gleich, angemeldet } from "../../lib/auth.js";
 
 const SCHLUESSEL = "config";
 
@@ -11,13 +13,6 @@ function antwort(obj, status = 200) {
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
-}
-
-function gleich(a, b) {
-  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
-  let d = 0;
-  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return d === 0;
 }
 
 export async function onRequestGet({ env }) {
@@ -30,7 +25,8 @@ export async function onRequestPost({ request, env }) {
   if (!env.ADMIN_PASSWORT) return antwort({ fehler: "Kein Passwort auf dem Server eingerichtet." }, 503);
   let daten;
   try { daten = await request.json(); } catch { return antwort({ fehler: "Ungültige Anfrage." }, 400); }
-  if (!gleich(daten.passwort, env.ADMIN_PASSWORT)) return antwort({ fehler: "Das Passwort stimmt nicht." }, 401);
+  if (!(await angemeldet(request, env)) && !gleich(daten.passwort, env.ADMIN_PASSWORT))
+    return antwort({ fehler: "Nicht angemeldet. Bitte die Seite neu laden und anmelden." }, 401);
 
   const modus = daten.modus === "fest" ? "fest" : "taeglich";
   const titel = typeof daten.titel === "string" ? daten.titel.trim().slice(0, 140) : "";
