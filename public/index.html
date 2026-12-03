@@ -3,124 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plastik-Uhr</title>
+<title>Plastik-Uhr · H2Org</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#041c32">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z' fill='%2300c2d1'/%3E%3Ccircle cx='26' cy='42' r='4' fill='%23ff6b4a'/%3E%3Ccircle cx='38' cy='36' r='2.5' fill='%23ffd166'/%3E%3C/svg%3E">
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#022e41">
+<link rel="icon" href="/bilder/h2org-logo.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/barlow-300.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Inter";src:url("/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Barlow";src:url("/fonts/barlow-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Barlow";src:url("/fonts/barlow-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url("/fonts/barlow-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url("/fonts/barlow-600.woff2") format("woff2");font-weight:600;font-display:swap}
 :root{
-  --navy:#041c32; --deep:#06294a; --teal:#00c2d1; --coral:#ff6b4a; --sun:#ffd166; --lila:#a98bff;
-  --hell:#d4e7f3; --gedimmt:#8fb0c8;
-  /* Grundmaß: passt sich jeder Bildschirmgröße an (16:9 und andere) */
-  --u:min(1vh, .5625vw);
+  /* Farben von h2org.de */
+  --dunkel:#022e41; --petrol:#3c8aa5; --hellblau:#4badd0; --grau:#3d5562; --nebel:#e8ebed;
+  --u:min(1vh, .5625vw);          /* Grundmaß: passt sich jedem Bildschirm an */
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--navy)}
-body{font-family:"Inter","Segoe UI",system-ui,Roboto,Arial,sans-serif;color:#fff;cursor:none;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(ellipse at 50% -10%,#0d5e8c 0%,var(--deep) 45%,var(--navy) 100%);
-  user-select:none}
+html,body{height:100%;overflow:hidden;background:var(--dunkel)}
+body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;cursor:none;user-select:none;-webkit-font-smoothing:antialiased}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-#partikel{position:fixed;inset:0;width:100%;height:100%}
 
-.buehne{position:relative;z-index:2;height:100vh;display:flex;flex-direction:column;align-items:center;
-  padding:calc(var(--u)*4) calc(var(--u)*6) 0;text-align:center}
+/* Hintergrund: Wasser-Video wie auf h2org.de, abgedunkelt */
+.video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.schleier{position:fixed;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(2,46,65,.55) 0%,rgba(2,46,65,.62) 55%,rgba(2,46,65,.85) 100%),rgba(20,30,38,.25)}
+
+/* Treibendes Plastik */
+.treibgut{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.treibgut img{position:absolute;opacity:.55;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*3) rgba(0,0,0,.35))}
+.t-tuete{height:calc(var(--u)*40);right:calc(var(--u)*7);top:calc(var(--u)*17);animation:treiben1 26s ease-in-out infinite}
+.t-flasche{height:calc(var(--u)*22);right:calc(var(--u)*46);top:calc(var(--u)*29);animation:treiben2 31s ease-in-out infinite}
+.t-becher{height:calc(var(--u)*13);right:calc(var(--u)*28);top:calc(var(--u)*9);animation:treiben3 23s ease-in-out infinite}
+@keyframes treiben1{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(calc(var(--u)*-3),calc(var(--u)*3)) rotate(5deg)}}
+@keyframes treiben2{0%,100%{transform:translate(0,0) rotate(-18deg)}50%{transform:translate(calc(var(--u)*3),calc(var(--u)*-2)) rotate(-8deg)}}
+@keyframes treiben3{0%,100%{transform:translate(0,0) rotate(10deg)}50%{transform:translate(calc(var(--u)*-2),calc(var(--u)*2.5)) rotate(22deg)}}
+
+.buehne{position:relative;z-index:3;height:100vh;display:flex;flex-direction:column;padding:calc(var(--u)*4.5) calc(var(--u)*9) 0}
 
 /* Kopfzeile */
-.kopf{width:100%;display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;align-items:center;gap:calc(var(--u)*1.2);font-weight:800;font-size:calc(var(--u)*3);letter-spacing:.01em}
-.logo svg{width:calc(var(--u)*4);height:calc(var(--u)*4)}
-.live{display:flex;align-items:center;gap:calc(var(--u)*1.2);font-weight:700;font-size:calc(var(--u)*2.2);letter-spacing:.18em;color:var(--hell)}
-.live i{width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(255,107,74,.7);animation:puls 2s infinite}
-@keyframes puls{70%{box-shadow:0 0 0 calc(var(--u)*1.6) rgba(255,107,74,0)}100%{box-shadow:0 0 0 0 rgba(255,107,74,0)}}
+.kopf{display:flex;justify-content:space-between;align-items:center}
+.marke{display:flex;align-items:center;gap:calc(var(--u)*2.2)}
+.marke img{height:calc(var(--u)*6)}
+.marke span{padding-left:calc(var(--u)*2.2);border-left:1px solid rgba(255,255,255,.35);font-size:calc(var(--u)*2.6);font-weight:400;letter-spacing:.04em;color:#f5f8fa}
+.live{display:flex;align-items:center;gap:calc(var(--u)*1.2);font-weight:500;font-size:calc(var(--u)*2.1);letter-spacing:.22em;color:#f5f8fa}
+.live i{width:calc(var(--u)*1.4);height:calc(var(--u)*1.4);border-radius:50%;background:var(--hellblau);animation:puls 2.2s infinite}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(75,173,208,.8)}70%{box-shadow:0 0 0 calc(var(--u)*1.6) rgba(75,173,208,0)}100%{box-shadow:0 0 0 0 rgba(75,173,208,0)}}
 
-/* Hauptzähler */
-.mitte{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--u)*2) 0}
-.frage{font-size:calc(var(--u)*4.4);font-weight:800;line-height:1.2}
-.seit{margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*2.6);color:var(--hell);font-weight:500}
-.zahl{margin-top:calc(var(--u)*3);font-weight:850;line-height:1;letter-spacing:-.02em;white-space:nowrap;
-  font-size:calc(var(--u)*15)}
-.zahl .ganz{background:linear-gradient(180deg,#fff 35%,#9fe9f0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.zahl .rest{font-size:.42em;color:var(--teal);font-weight:700;letter-spacing:0}
-.zahl .einh{font-size:.3em;color:var(--teal);font-weight:700;margin-left:.3em;letter-spacing:0}
-.rate{display:inline-block;margin-top:calc(var(--u)*2.4);padding:calc(var(--u)*.9) calc(var(--u)*2.6);border-radius:999px;
-  background:rgba(0,194,209,.14);border:1px solid rgba(0,194,209,.45);font-size:calc(var(--u)*2.6);font-weight:600;color:#e6fbfd}
-.rate b{color:var(--sun)}
+/* Hauptzähler: Stil der h2org-Startseite (dünne Barlow, Hellblau als Akzent) */
+.mitte{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:calc(var(--u)*2)}
+.frage{font-weight:300;font-size:calc(var(--u)*5.8);line-height:1.08;letter-spacing:-.005em;max-width:calc(var(--u)*150)}
+.frage em{font-style:normal;color:var(--hellblau)}
+.seit{margin-top:calc(var(--u)*1.6);font-size:calc(var(--u)*2.8);font-weight:400;color:#cfe3ec}
+.zahl{margin-top:calc(var(--u)*2.2);font-weight:300;line-height:.95;letter-spacing:-.02em;white-space:nowrap;font-size:calc(var(--u)*15.5)}
+.zahl .rest{font-size:.4em;color:var(--hellblau);font-weight:400;letter-spacing:0}
+.zahl .einh{font-size:.3em;color:var(--hellblau);font-weight:400;margin-left:.25em;letter-spacing:0}
+.rate{align-self:flex-start;margin-top:calc(var(--u)*2.6);padding:calc(var(--u)*1) calc(var(--u)*3);border-radius:999px;background:var(--petrol);
+  font-size:calc(var(--u)*2.6);font-weight:500;color:#fff}
+.rate b{font-weight:600}
 
 /* Nebenzähler */
-.reihe{margin-top:calc(var(--u)*5.5);width:100%;max-width:calc(var(--u)*165);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2.4)}
-.kachel{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:calc(var(--u)*2);
-  padding:calc(var(--u)*2.4) calc(var(--u)*2.8);border-top:calc(var(--u)*.6) solid var(--farbe)}
-.kachel h2{font-size:calc(var(--u)*2.3);font-weight:700;color:var(--hell);line-height:1.25}
-.kachel .wert{margin-top:calc(var(--u)*1);font-size:calc(var(--u)*5.6);font-weight:800;white-space:nowrap;line-height:1.1}
-.kachel .wert .rest{font-size:.55em;color:var(--farbe);font-weight:700}
-.kachel .wert .einh{font-size:.45em;color:var(--gedimmt);font-weight:700;margin-left:.25em}
-.kachel p{margin-top:calc(var(--u)*.6);font-size:calc(var(--u)*1.9);color:var(--gedimmt)}
+.reihe{margin-top:calc(var(--u)*4.4);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2.6)}
+.kachel{background:rgba(2,46,65,.55);border:1px solid rgba(255,255,255,.14);border-radius:calc(var(--u)*2.2);padding:calc(var(--u)*2.4) calc(var(--u)*3);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kachel h2{font-size:calc(var(--u)*2.4);font-weight:500;color:#cfe3ec;display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.kachel h2 i{width:calc(var(--u)*1.3);height:calc(var(--u)*1.3);border-radius:50%;background:var(--farbe)}
+.kachel .wert{margin-top:calc(var(--u)*.8);font-size:calc(var(--u)*6.4);font-weight:400;white-space:nowrap;line-height:1.05}
+.kachel .wert .rest{font-size:.55em;color:var(--farbe)}
+.kachel .wert .einh{font-size:.45em;color:#9fb6c2;margin-left:.25em}
+.kachel p{margin-top:calc(var(--u)*.4);font-size:calc(var(--u)*2);color:#9fb6c2}
 
-/* Merksatz */
-.merk{margin-bottom:calc(var(--u)*12);min-height:calc(var(--u)*9);display:flex;align-items:center;justify-content:center;
-  max-width:calc(var(--u)*150);font-size:calc(var(--u)*3.3);font-weight:600;line-height:1.3;color:#fff;transition:opacity .9s}
+/* Petrol-Band mit Welle unten, wie die Abschnitte auf h2org.de */
+.band{position:relative;margin:0 calc(var(--u)*-9)}
+.band svg{display:block;width:100%;height:calc(var(--u)*4.5);margin-bottom:-2px}
+.band .inhalt{background:var(--petrol);padding:0 calc(var(--u)*9) calc(var(--u)*1.6);display:flex;flex-direction:column;align-items:center}
+.merk{min-height:calc(var(--u)*6.5);display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:calc(var(--u)*3.4);font-weight:400;line-height:1.25;transition:opacity .9s}
 .merk.weg{opacity:0}
-.merk b{color:var(--sun);font-weight:800}
-
-.quelle{position:fixed;z-index:3;left:0;right:0;bottom:calc(var(--u)*1.6);text-align:center;font-size:calc(var(--u)*1.5);color:#4d6b83}
-
-.wellen{position:fixed;left:0;bottom:-2px;width:100%;height:calc(var(--u)*12);z-index:1}
-.wellen use{animation:welle 18s linear infinite}
-.wellen use:nth-of-type(1){animation-duration:24s;fill:rgba(0,194,209,.10)}
-.wellen use:nth-of-type(2){animation-duration:17s;animation-delay:-4s;fill:rgba(0,194,209,.16)}
-.wellen use:nth-of-type(3){animation-duration:12s;animation-delay:-2s;fill:#05233d}
-@keyframes welle{from{transform:translateX(-90px)}to{transform:translateX(85px)}}
+.merk b{font-weight:600}
+.quelle{margin-top:calc(var(--u)*.8);font-size:calc(var(--u)*1.5);color:rgba(255,255,255,.6)}
+.wellenpfad{animation:welle 14s ease-in-out infinite alternate}
+@keyframes welle{from{transform:translateX(0)}to{transform:translateX(-4%)}}
 </style>
 </head>
 <body>
-<canvas id="partikel" aria-hidden="true"></canvas>
+<video class="video" src="/bilder/wasser.mp4" poster="/bilder/wasser-standbild.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<div class="schleier"></div>
+<div class="treibgut" aria-hidden="true">
+  <img class="t-tuete" src="/bilder/tuete.png" alt="">
+  <img class="t-flasche" src="/bilder/flasche.png" alt="">
+  <img class="t-becher" src="/bilder/becher.png" alt="">
+</div>
 
 <main class="buehne">
   <div class="kopf">
-    <div class="logo">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z" fill="#00c2d1"/><circle cx="26" cy="42" r="4" fill="#ff6b4a"/><circle cx="38" cy="36" r="2.5" fill="#ffd166"/></svg>
-      Plastik-Uhr
-    </div>
+    <div class="marke"><img src="/bilder/h2org-logo.svg" alt="H2Org"><span>Plastik-Uhr</span></div>
     <div class="live"><i></i>LIVE</div>
   </div>
 
   <div class="mitte">
-  <section class="haupt">
-    <h1 class="frage">So viel Plastik ist in die Weltmeere gelangt</h1>
+    <h1 class="frage">So viel Plastik ist in die <em>Weltmeere</em> gelangt</h1>
     <p class="seit" id="seit">&nbsp;</p>
     <div class="zahl num" id="zMeer">0</div>
     <div class="rate">Jede Sekunde kommen rund <b>350 kg</b> dazu</div>
-  </section>
 
-  <section class="reihe">
-    <article class="kachel" style="--farbe:var(--coral)">
-      <h2>Mikroplastik ins Meer</h2>
-      <div class="wert num" id="zMikro">0</div>
-      <p>kleiner als 5 mm, kaum zu sehen</p>
-    </article>
-    <article class="kachel" style="--farbe:var(--sun)">
-      <h2>Plastik in die Umwelt insgesamt</h2>
-      <div class="wert num" id="zUmwelt">0</div>
-      <p>in Böden, Flüsse und Meere</p>
-    </article>
-    <article class="kachel" style="--farbe:var(--lila)">
-      <h2>Plastik neu produziert</h2>
-      <div class="wert num" id="zProd">0</div>
-      <p>weltweit, im selben Zeitraum</p>
-    </article>
-  </section>
+    <section class="reihe">
+      <article class="kachel" style="--farbe:var(--hellblau)">
+        <h2><i></i>Mikroplastik ins Meer</h2>
+        <div class="wert num" id="zMikro">0</div>
+        <p>kleiner als 5 mm, kaum zu sehen</p>
+      </article>
+      <article class="kachel" style="--farbe:#8fd3c7">
+        <h2><i></i>Plastik in die Umwelt insgesamt</h2>
+        <div class="wert num" id="zUmwelt">0</div>
+        <p>in Böden, Flüsse und Meere</p>
+      </article>
+      <article class="kachel" style="--farbe:#c9d6dd">
+        <h2><i></i>Plastik neu produziert</h2>
+        <div class="wert num" id="zProd">0</div>
+        <p>weltweit, im selben Zeitraum</p>
+      </article>
+    </section>
   </div>
 
-  <div class="merk"><span id="merk">&nbsp;</span></div>
+  <div class="band">
+    <svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
+      <path class="wellenpfad" fill="#3c8aa5" d="M0 30 C 80 44 80 44 160 37 C 240 30 240 30 320 42 C 400 54 400 54 480 44 C 560 34 560 34 640 43 C 720 52 720 52 800 42 C 880 32 880 32 960 40 L 960 60 L 0 60 Z"/>
+    </svg>
+    <div class="inhalt">
+      <div class="merk"><span id="merk">&nbsp;</span></div>
+      <div class="quelle">Hochrechnung aus Jahresschätzungen · Quellen: Pew &amp; SYSTEMIQ 2020 · IUCN 2017 · OECD 2022 · Plastics Europe 2025</div>
+    </div>
+  </div>
 </main>
-
-<svg class="wellen" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
-  <defs><path id="w" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
-  <use href="#w" x="48" y="0"/><use href="#w" x="48" y="3"/><use href="#w" x="48" y="7"/>
-</svg>
-<div class="quelle">Hochrechnung aus Jahresschätzungen · Quellen: Pew &amp; SYSTEMIQ 2020 · IUCN 2017 · OECD 2022 · Plastics Europe 2025</div>
 
 <script>
 (function(){
@@ -194,7 +208,7 @@ body{font-family:"Inter","Segoe UI",system-ui,Roboto,Arial,sans-serif;color:#fff
     function(){ return "Die größten Quellen für Mikroplastik im Meer: <b>Waschen von Kunstfaser-Kleidung</b> und <b>Reifenabrieb</b>."; },
     function(){ return "Mikroplastik ist <b>kleiner als 5 Millimeter</b>. Ist es einmal im Meer, lässt es sich kaum zurückholen."; },
     function(){ return "Weltweit werden pro Jahr rund <b>431 Millionen Tonnen</b> Plastik hergestellt."; },
-    function(){ return "Jede <b>Stunde</b> gelangen rund <b>" + ganz(PRO_SEK.meer*3600) + " Tonnen</b> Plastik ins Meer."; }
+    function(){ return "Für eine plastikfreie Natur und <b>lebendige Gewässer</b>."; }
   ];
   var merk = document.getElementById("merk"), merkBox = merk.parentNode, merkIndex = 0;
   function merkZeigen(i, sofort){
@@ -204,27 +218,10 @@ body{font-family:"Inter","Segoe UI",system-ui,Roboto,Arial,sans-serif;color:#fff
   }
   setInterval(function(){ merkIndex = (merkIndex + 1) % MERK.length; merkZeigen(merkIndex); }, 12000);
 
-  // ---------- Partikel ----------
-  var cv = document.getElementById("partikel"), cx = cv.getContext("2d"), teileP = [], W, H;
-  var farben = ["#00c2d1","#ff6b4a","#ffd166","#ffffff","#9fe9f0"];
-  function groesse(){
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
-    var n = Math.min(260, Math.round(W*H/9000)), k = Math.max(1, H/900); teileP = [];
-    for (var i=0;i<n;i++) teileP.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.4+.6)*k,v:(Math.random()*.25+.05)*k,d:Math.random()*6.3,c:farben[i%farben.length],a:Math.random()*.45+.12});
-  }
-  function malen(){
-    cx.clearRect(0,0,W,H);
-    for (var i=0;i<teileP.length;i++){
-      var p = teileP[i];
-      p.y -= p.v; p.d += .01; p.x += Math.sin(p.d)*.25; if (p.y < -5){ p.y = H+5; p.x = Math.random()*W; }
-      cx.globalAlpha = p.a; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.2832); cx.fill();
-    }
-    requestAnimationFrame(malen);
-  }
-  addEventListener("resize", groesse);
-
   // ---------- Dauerbetrieb am Fernseher ----------
+  // Video weiterlaufen lassen, falls der Browser es anhält
+  var video = document.querySelector(".video");
+  setInterval(function(){ if (video.paused) video.play().catch(function(){}); }, 10000);
   // Bildschirm wach halten, wo der Browser das kann
   function wach(){ if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(function(){}); }
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) wach(); });
@@ -233,7 +230,7 @@ body{font-family:"Inter","Segoe UI",system-ui,Roboto,Arial,sans-serif;color:#fff
     fetch("/", {cache:"no-store", method:"HEAD"}).then(function(r){ if (r.ok) location.reload(); }).catch(function(){});
   }, 6*3600*1000);
 
-  seitText(); merkZeigen(0, true); groesse(); malen(); tick(); wach();
+  seitText(); merkZeigen(0, true); tick(); wach();
   konfigHolen(); setInterval(konfigHolen, 60000);
 })();
 </script>

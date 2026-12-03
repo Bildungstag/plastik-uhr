@@ -5,34 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plastik-Uhr · Einstellungen</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z' fill='%2300c2d1'/%3E%3C/svg%3E">
+<link rel="icon" href="/bilder/h2org-logo.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:"Inter";src:url("/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{--navy:#041c32;--deep:#06294a;--sea:#0b4a74;--teal:#00c2d1;--foam:#e9f7fa;--muted:#5b7186;--coral:#ff6b4a;--gruen:#0f9d6b}
+@font-face{font-family:"Barlow";src:url("/fonts/barlow-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Barlow";src:url("/fonts/barlow-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url("/fonts/barlow-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url("/fonts/barlow-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--navy:#022e41;--deep:#022e41;--sea:#3c8aa5;--teal:#3c8aa5;--foam:#e8ebed;--muted:#73859f;--coral:#ff6b4a;--gruen:#0f9d6b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;background:var(--foam);color:var(--navy);line-height:1.5;-webkit-font-smoothing:antialiased}
-header{background:radial-gradient(ellipse at 50% 0%,#0d5e8c 0%,var(--deep) 55%,var(--navy) 100%);color:#fff;padding:34px 24px 60px}
+body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;background:var(--foam);color:var(--navy);line-height:1.5;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(180deg,rgba(2,46,65,.72),rgba(2,46,65,.88)),url("/bilder/wasser-standbild.jpg") center/cover,var(--navy);color:#fff;padding:34px 24px 60px}
 header .in,main{max-width:760px;margin:0 auto}
-header h1{font-size:1.7rem;font-weight:800;display:flex;align-items:center;gap:12px}
-header h1 svg{width:32px;height:32px}
+header h1{font-size:2rem;font-weight:300;display:flex;align-items:center;gap:16px}
+header h1 img{height:44px}
 header p{color:#b9d6ea;margin-top:6px}
 main{padding:0 24px 60px;margin-top:-34px}
 .karte{background:#fff;border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(6,41,74,.1);margin-bottom:22px}
-.karte h2{font-size:1.15rem;margin-bottom:4px}
+.karte h2{font-size:1.5rem;font-weight:400;margin-bottom:4px}
 .karte .hin{color:var(--muted);font-size:.93rem;margin-bottom:18px}
 .aktuell{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:.98rem}
 .aktuell dt{color:var(--muted)}
-.aktuell dd{font-weight:700}
+.aktuell dd{font-weight:600}
 .zeile{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:560px){.zeile{grid-template-columns:1fr}}
-label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
 label small{font-weight:500;color:var(--muted)}
 input{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:2px solid #d5e3ec;border-radius:12px;background:#fbfdfe;color:var(--navy)}
 input:focus{outline:none;border-color:var(--teal)}
 .knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 24px;cursor:pointer}
-.haupt{background:var(--teal);color:var(--navy)}
-.haupt:hover{background:#3ee0eb}
+button{font:inherit;font-weight:600;font-size:1.05rem;border:0;border-radius:999px;padding:13px 24px;cursor:pointer}
+.haupt{background:var(--teal);color:#fff}
+.haupt:hover{background:#4badd0}
 .neben{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px #c9dbe6}
 .neben:hover{box-shadow:inset 0 0 0 2px var(--sea)}
 button:disabled{opacity:.5;cursor:wait}
@@ -46,7 +49,7 @@ a{color:var(--sea);font-weight:600}
 <body>
 <header>
   <div class="in">
-    <h1><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z" fill="#00c2d1"/><circle cx="26" cy="42" r="4" fill="#ff6b4a"/><circle cx="38" cy="36" r="2.5" fill="#ffd166"/></svg>Plastik-Uhr · Einstellungen</h1>
+    <h1><img src="/bilder/h2org-logo.svg" alt="H2Org"><span style="border-left:1px solid rgba(255,255,255,.35);padding-left:16px">Plastik-Uhr · Einstellungen</span></h1>
     <p>Hier legst du fest, ab wann der Zähler auf dem Fernseher zählt. Der Fernseher übernimmt Änderungen innerhalb einer Minute von selbst.</p>
   </div>
 </header>
