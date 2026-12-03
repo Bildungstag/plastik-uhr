@@ -302,6 +302,9 @@ body.ruhig, body.ruhig *{cursor:none !important}
   function losschwimmen(){ schwimmer.classList.remove("los"); void schwimmer.offsetWidth; schwimmer.classList.add("los"); }
   setTimeout(losschwimmen, 15000);
   setInterval(losschwimmen, 180000);
+  // Zum Ausprobieren: Taste F schickt die Flasche sofort los, ebenso die Adresse /?flasche
+  document.addEventListener("keydown", function(ev){ if (ev.key === "f" || ev.key === "F") losschwimmen(); });
+  if (/[?&]flasche/.test(location.search)) setTimeout(losschwimmen, 500);
 
   // Mauszeiger: bei Bewegung sichtbar, nach 3 s Ruhe wieder aus (für den Fernseher)
   var mausTimer = null;
