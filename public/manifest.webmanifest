@@ -1,0 +1,11 @@
+{
+  "name": "Plastik-Uhr · H2Org",
+  "short_name": "Plastik-Uhr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#022e41",
+  "theme_color": "#022e41",
+  "icons": [{ "src": "/bilder/h2org-logo.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

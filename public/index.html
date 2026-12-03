@@ -7,6 +7,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#022e41">
 <link rel="icon" href="/bilder/h2org-logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preload" href="/fonts/barlow-300.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Barlow";src:url("/fonts/barlow-300.woff2") format("woff2");font-weight:300;font-display:swap}
@@ -31,9 +34,9 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
 /* Treibendes Plastik */
 .treibgut{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .treibgut img{position:absolute;opacity:.55;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*3) rgba(0,0,0,.35))}
-.t-tuete{height:calc(var(--u)*40);right:calc(var(--u)*7);top:calc(var(--u)*17);animation:treiben1 26s ease-in-out infinite}
-.t-flasche{height:calc(var(--u)*22);right:calc(var(--u)*46);top:calc(var(--u)*29);animation:treiben2 31s ease-in-out infinite}
-.t-becher{height:calc(var(--u)*13);right:calc(var(--u)*28);top:calc(var(--u)*9);animation:treiben3 23s ease-in-out infinite}
+.t-tuete{height:calc(var(--u)*32);right:calc(var(--u)*6);top:calc(var(--u)*30);animation:treiben1 26s ease-in-out infinite}
+.t-flasche{height:calc(var(--u)*20);right:calc(var(--u)*40);top:calc(var(--u)*33);animation:treiben2 31s ease-in-out infinite}
+.t-becher{height:calc(var(--u)*11);right:calc(var(--u)*64);top:calc(var(--u)*5);animation:treiben3 23s ease-in-out infinite}
 @keyframes treiben1{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(calc(var(--u)*-3),calc(var(--u)*3)) rotate(5deg)}}
 @keyframes treiben2{0%,100%{transform:translate(0,0) rotate(-18deg)}50%{transform:translate(calc(var(--u)*3),calc(var(--u)*-2)) rotate(-8deg)}}
 @keyframes treiben3{0%,100%{transform:translate(0,0) rotate(10deg)}50%{transform:translate(calc(var(--u)*-2),calc(var(--u)*2.5)) rotate(22deg)}}
@@ -45,13 +48,23 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
 .marke{display:flex;align-items:center;gap:calc(var(--u)*2.2)}
 .marke img{height:calc(var(--u)*6)}
 .marke span{padding-left:calc(var(--u)*2.2);border-left:1px solid rgba(255,255,255,.35);font-size:calc(var(--u)*2.6);font-weight:400;letter-spacing:.04em;color:#f5f8fa}
-.live{display:flex;align-items:center;gap:calc(var(--u)*1.2);font-weight:500;font-size:calc(var(--u)*2.1);letter-spacing:.22em;color:#f5f8fa}
+.live{margin-left:calc(var(--u)*2.4);display:flex;align-items:center;gap:calc(var(--u)*1.2);font-weight:500;font-size:calc(var(--u)*2.1);letter-spacing:.22em;color:#f5f8fa}
 .live i{width:calc(var(--u)*1.4);height:calc(var(--u)*1.4);border-radius:50%;background:var(--hellblau);animation:puls 2.2s infinite}
 @keyframes puls{0%{box-shadow:0 0 0 0 rgba(75,173,208,.8)}70%{box-shadow:0 0 0 calc(var(--u)*1.6) rgba(75,173,208,0)}100%{box-shadow:0 0 0 0 rgba(75,173,208,0)}}
 
+/* Fördermitglied werden: Karte mit QR-Code rechts oben */
+.foerder{position:absolute;top:calc(var(--u)*4);right:calc(var(--u)*9);display:flex;align-items:center;gap:calc(var(--u)*2.4);
+  padding:calc(var(--u)*1.8) calc(var(--u)*1.8) calc(var(--u)*1.8) calc(var(--u)*3);border-radius:calc(var(--u)*2.2);
+  background:rgba(2,46,65,.6);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.foerder .ftext{display:flex;flex-direction:column;max-width:calc(var(--u)*29);text-align:right}
+.foerder .ftext span{font-size:calc(var(--u)*2.1);line-height:1.25;color:#cfe3ec}
+.foerder .ftext b{margin-top:calc(var(--u)*.8);font-size:calc(var(--u)*3);line-height:1.1;font-weight:600;color:#fff}
+.foerder .ftext small{margin-top:calc(var(--u)*1);font-size:calc(var(--u)*1.8);color:var(--hellblau);letter-spacing:.02em}
+.foerder img{display:block;width:calc(var(--u)*15);height:calc(var(--u)*15);border-radius:calc(var(--u)*1)}
+
 /* Hauptzähler: Stil der h2org-Startseite (dünne Barlow, Hellblau als Akzent) */
 .mitte{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:calc(var(--u)*2)}
-.frage{font-weight:300;font-size:calc(var(--u)*5.8);line-height:1.08;letter-spacing:-.005em;max-width:calc(var(--u)*150)}
+.frage{font-weight:300;font-size:calc(var(--u)*5.4);line-height:1.08;letter-spacing:-.005em;max-width:calc(var(--u)*104)}
 .frage em{font-style:normal;color:var(--hellblau)}
 .seit{margin-top:calc(var(--u)*1.6);font-size:calc(var(--u)*2.8);font-weight:400;color:#cfe3ec}
 .zahl{margin-top:calc(var(--u)*2.2);font-weight:300;line-height:.95;letter-spacing:-.02em;white-space:nowrap;font-size:calc(var(--u)*15.5)}
@@ -81,6 +94,10 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
 .merk.weg{opacity:0}
 .merk b{font-weight:600}
 .quelle{margin-top:calc(var(--u)*.8);font-size:calc(var(--u)*1.5);color:rgba(255,255,255,.6)}
+/* kleiner, blasser Link zur Einstellungsseite (unten rechts) */
+.zu-einst{position:absolute;right:calc(var(--u)*2.4);bottom:calc(var(--u)*1.2);font-size:calc(var(--u)*1.4);color:rgba(255,255,255,.35);
+  text-decoration:none;cursor:pointer;letter-spacing:.03em}
+.zu-einst:hover{color:#fff;text-decoration:underline}
 .wellenpfad{animation:welle 14s ease-in-out infinite alternate}
 @keyframes welle{from{transform:translateX(0)}to{transform:translateX(-4%)}}
 </style>
@@ -96,12 +113,19 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
 
 <main class="buehne">
   <div class="kopf">
-    <div class="marke"><img src="/bilder/h2org-logo.svg" alt="H2Org"><span>Plastik-Uhr</span></div>
-    <div class="live"><i></i>LIVE</div>
+    <div class="marke"><img src="/bilder/h2org-logo.svg" alt="H2Org"><span>Plastik-Uhr</span><div class="live"><i></i>LIVE</div></div>
+  </div>
+  <div class="foerder">
+    <div class="ftext">
+      <span>Unterstütze unseren Einsatz für eine plastikfreie Natur –</span>
+      <b>werde jetzt Fördermitglied!</b>
+      <small>h2org.de/mitglieder</small>
+    </div>
+    <img src="/bilder/qr-mitglieder.svg" alt="QR-Code zu h2org.de/mitglieder">
   </div>
 
   <div class="mitte">
-    <h1 class="frage">So viel Plastik ist in die <em>Weltmeere</em> gelangt</h1>
+    <h1 class="frage" id="frage">So viele Tonnen Plastik sind heute schon in unseren <em>Weltmeeren</em> gelandet:</h1>
     <p class="seit" id="seit">&nbsp;</p>
     <div class="zahl num" id="zMeer">0</div>
     <div class="rate">Jede Sekunde kommen rund <b>350 kg</b> dazu</div>
@@ -132,6 +156,7 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
     <div class="inhalt">
       <div class="merk"><span id="merk">&nbsp;</span></div>
       <div class="quelle">Hochrechnung aus Jahresschätzungen · Quellen: Pew &amp; SYSTEMIQ 2020 · IUCN 2017 · OECD 2022 · Plastics Europe 2025</div>
+      <a class="zu-einst" href="/einstellungen/">Einstellungen</a>
     </div>
   </div>
 </main>
@@ -149,19 +174,48 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
   var ZONE = "Europe/Berlin";
   var SPEICHER = "plastikuhr-konfig";
 
-  // ---------- Startzeitpunkt: kommt vom Server (Einstellungsseite am PC) ----------
+  // ---------- Zählweise: kommt vom Server (Einstellungsseite am PC) ----------
+  // modus "taeglich": jeden Tag ab 0:00 Uhr (deutsche Zeit) neu, Standard
+  // modus "fest":     ab einem festen Startzeitpunkt
+  function gueltig(k){ return k && (k.modus !== "fest" || (k.start && !isNaN(Date.parse(k.start)))); }
   var konfig = null;
   try { konfig = JSON.parse(localStorage.getItem(SPEICHER)); } catch(e){}
-  if (!konfig || !konfig.start) {
-    // Notlösung, bis der Server erreichbar ist: erster Aufruf auf diesem Gerät
-    konfig = { start: new Date().toISOString(), titel: "", notfall: true };
-  }
-  var start = Date.parse(konfig.start);
+  if (!gueltig(konfig)) konfig = { modus: "taeglich", titel: "" };
 
-  function seitText(){
+  // Mitternacht in Deutschland für den Tag, in dem t liegt (Sommer-/Winterzeit beachtet)
+  var teileFmt = null;
+  try { teileFmt = new Intl.DateTimeFormat("en-GB",{timeZone:ZONE,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}); } catch(e){}
+  function versatz(t){
+    var p = {}; teileFmt.formatToParts(new Date(t)).forEach(function(x){ p[x.type] = +x.value; });
+    return Date.UTC(p.year, p.month-1, p.day, p.hour % 24, p.minute, p.second) - Math.floor(t/1000)*1000;
+  }
+  function mitternacht(t){
+    try {
+      var v = versatz(t), d = new Date(t + v);
+      var basis = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+      var m = basis - v;
+      return basis - versatz(m);
+    } catch(e) { var l = new Date(t); l.setHours(0,0,0,0); return l.getTime(); }
+  }
+  var start = 0, tagesEnde = 0;
+  function startBerechnen(){
+    if (konfig.modus === "fest") { start = Date.parse(konfig.start); tagesEnde = Infinity; return; }
+    start = mitternacht(Date.now());
+    tagesEnde = mitternacht(start + 30*3600*1000);   // nächste Mitternacht
+  }
+
+  var FRAGE_HEUTE = 'So viele Tonnen Plastik sind heute schon in unseren <em>Weltmeeren</em> gelandet:';
+  var FRAGE_SEIT  = 'So viele Tonnen Plastik sind schon in unseren <em>Weltmeeren</em> gelandet:';
+  function texte(){
+    var fest = konfig.modus === "fest";
+    document.getElementById("frage").innerHTML = fest ? FRAGE_SEIT : FRAGE_HEUTE;
     var el = document.getElementById("seit");
     if (konfig.titel) { el.textContent = konfig.titel; return; }
     var d = new Date(start);
+    if (!fest) {
+      el.textContent = d.toLocaleDateString("de-DE",{timeZone:ZONE,weekday:"long",day:"numeric",month:"long",year:"numeric"}) + " · gezählt seit 0:00 Uhr";
+      return;
+    }
     var datum = d.toLocaleDateString("de-DE",{timeZone:ZONE,day:"numeric",month:"long",year:"numeric"});
     var zeit = d.toLocaleTimeString("de-DE",{timeZone:ZONE,hour:"2-digit",minute:"2-digit"});
     el.textContent = "seit dem " + datum + (zeit === "00:00" ? "" : ", " + zeit + " Uhr");
@@ -169,11 +223,12 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
 
   function konfigHolen(){
     fetch("/api/config", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(k){
-      if (!k || !k.start || isNaN(Date.parse(k.start))) return;
-      konfig = { start: k.start, titel: k.titel || "" };
-      start = Date.parse(k.start);
+      if (!k) return;
+      var neu = { modus: k.modus === "fest" ? "fest" : "taeglich", start: k.start || null, titel: k.titel || "" };
+      if (!gueltig(neu)) return;
+      konfig = neu;
       try { localStorage.setItem(SPEICHER, JSON.stringify(konfig)); } catch(e){}
-      seitText(); merkZeigen(merkIndex, true);
+      startBerechnen(); texte(); merkZeigen(merkIndex, true);
     }).catch(function(){});
   }
 
@@ -192,6 +247,7 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
 
   function sekunden(){ return Math.max(0, (Date.now() - start) / 1000); }
   function tick(){
+    if (Date.now() >= tagesEnde) { startBerechnen(); texte(); }   // um Mitternacht neu beginnen
     var s = sekunden();
     setze(zMeer,   PRO_SEK.meer   * s, 3);
     setze(zMikro,  PRO_SEK.mikro  * s, 2);
@@ -225,12 +281,25 @@ body{font-family:"Barlow","Segoe UI",system-ui,Arial,sans-serif;color:#fff;curso
   // Bildschirm wach halten, wo der Browser das kann
   function wach(){ if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(function(){}); }
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) wach(); });
+  // Vollbild (ohne Adressleiste/Tabs): Browser erlauben das nur nach einer Eingabe,
+  // daher beim ersten Tastendruck auf der Fernbedienung bzw. Klick einschalten.
+  function vollbild(ev){
+    if (ev && ev.target && ev.target.closest && ev.target.closest("a")) return;   // Link „Einstellungen“ normal öffnen
+    var d = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    var f = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (f) { try { var p = f.call(d); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+  }
+  document.addEventListener("keydown", vollbild);
+  document.addEventListener("click", vollbild);
+  document.addEventListener("touchend", vollbild);
+
   // Alle 6 Stunden neu laden (holt Updates), aber nur wenn die Seite erreichbar ist
   setInterval(function(){
     fetch("/", {cache:"no-store", method:"HEAD"}).then(function(r){ if (r.ok) location.reload(); }).catch(function(){});
   }, 6*3600*1000);
 
-  seitText(); merkZeigen(0, true); tick(); wach();
+  startBerechnen(); texte(); merkZeigen(0, true); tick(); wach();
   konfigHolen(); setInterval(konfigHolen, 60000);
 })();
 </script>
