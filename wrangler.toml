@@ -1,0 +1,9 @@
+# Cloudflare Pages: Plastik-Uhr
+# Hochladen: npx wrangler@4 pages deploy   (liest diese Datei)
+name = "plastik-uhr"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "CONFIG"
+id = "608bd30fd18646f1b63a071f4298888a"

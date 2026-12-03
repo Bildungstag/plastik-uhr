@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plastik-Uhr · Einstellungen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z' fill='%2300c2d1'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter";src:url("/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--navy:#041c32;--deep:#06294a;--sea:#0b4a74;--teal:#00c2d1;--foam:#e9f7fa;--muted:#5b7186;--coral:#ff6b4a;--gruen:#0f9d6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;background:var(--foam);color:var(--navy);line-height:1.5;-webkit-font-smoothing:antialiased}
+header{background:radial-gradient(ellipse at 50% 0%,#0d5e8c 0%,var(--deep) 55%,var(--navy) 100%);color:#fff;padding:34px 24px 60px}
+header .in,main{max-width:760px;margin:0 auto}
+header h1{font-size:1.7rem;font-weight:800;display:flex;align-items:center;gap:12px}
+header h1 svg{width:32px;height:32px}
+header p{color:#b9d6ea;margin-top:6px}
+main{padding:0 24px 60px;margin-top:-34px}
+.karte{background:#fff;border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(6,41,74,.1);margin-bottom:22px}
+.karte h2{font-size:1.15rem;margin-bottom:4px}
+.karte .hin{color:var(--muted);font-size:.93rem;margin-bottom:18px}
+.aktuell{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:.98rem}
+.aktuell dt{color:var(--muted)}
+.aktuell dd{font-weight:700}
+.zeile{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.zeile{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+label small{font-weight:500;color:var(--muted)}
+input{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:2px solid #d5e3ec;border-radius:12px;background:#fbfdfe;color:var(--navy)}
+input:focus{outline:none;border-color:var(--teal)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 24px;cursor:pointer}
+.haupt{background:var(--teal);color:var(--navy)}
+.haupt:hover{background:#3ee0eb}
+.neben{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px #c9dbe6}
+.neben:hover{box-shadow:inset 0 0 0 2px var(--sea)}
+button:disabled{opacity:.5;cursor:wait}
+.meldung{margin-top:18px;padding:12px 16px;border-radius:12px;font-weight:600;display:none}
+.meldung.ok{display:block;background:#e3f7ef;color:var(--gruen)}
+.meldung.fehler{display:block;background:#ffece7;color:#c23b1d}
+.vorschau{margin-top:6px;color:var(--muted);font-size:.9rem}
+a{color:var(--sea);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <h1><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z" fill="#00c2d1"/><circle cx="26" cy="42" r="4" fill="#ff6b4a"/><circle cx="38" cy="36" r="2.5" fill="#ffd166"/></svg>Plastik-Uhr · Einstellungen</h1>
+    <p>Hier legst du fest, ab wann der Zähler auf dem Fernseher zählt. Der Fernseher übernimmt Änderungen innerhalb einer Minute von selbst.</p>
+  </div>
+</header>
+
+<main>
+  <section class="karte">
+    <h2>So läuft der Zähler gerade</h2>
+    <p class="hin">Stand vom Server</p>
+    <dl class="aktuell">
+      <dt>Start</dt><dd id="aStart">wird geladen …</dd>
+      <dt>Unterzeile</dt><dd id="aTitel">–</dd>
+      <dt>Bisher im Meer</dt><dd id="aMeer">–</dd>
+      <dt>Zuletzt geändert</dt><dd id="aGeaendert">–</dd>
+    </dl>
+  </section>
+
+  <section class="karte">
+    <h2>Startzeitpunkt ändern</h2>
+    <p class="hin">Der Zähler rechnet ab diesem Moment hoch, auch nach einem Neustart des Fernsehers.</p>
+    <form id="form" autocomplete="off">
+      <div class="zeile">
+        <div><label for="datum">Startdatum</label><input type="date" id="datum" required></div>
+        <div><label for="zeit">Uhrzeit</label><input type="time" id="zeit" value="00:00" required></div>
+      </div>
+      <label for="titel">Unterzeile auf dem Fernseher <small>(optional, sonst automatisch „seit dem …“)</small></label>
+      <input type="text" id="titel" maxlength="140" placeholder="z. B. seit Eröffnung der Ausstellung am 5. Dezember">
+      <p class="vorschau" id="vorschau"></p>
+      <label for="pw">Passwort</label>
+      <input type="password" id="pw" required autocomplete="current-password">
+      <div class="knoepfe">
+        <button type="submit" class="haupt" id="speichern">Speichern</button>
+        <button type="button" class="neben" id="jetzt">Ab jetzt zählen</button>
+      </div>
+      <div class="meldung" id="meldung"></div>
+    </form>
+  </section>
+
+  <p class="hin">Fernseh-Ansicht: <a href="/" target="_blank" rel="noopener">plastik-uhr.pages.dev</a> (diese Adresse im Browser des Fernsehers öffnen und auf Vollbild stellen)</p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var ZONE = "Europe/Berlin", PRO_SEK_MEER = 11e6 / 31557600;
+  var $ = function(id){ return document.getElementById(id); };
+  var aktuell = null;
+
+  function zeigeDatum(iso){
+    var d = new Date(iso);
+    return d.toLocaleDateString("de-DE",{timeZone:ZONE,weekday:"long",day:"numeric",month:"long",year:"numeric"}) +
+      ", " + d.toLocaleTimeString("de-DE",{timeZone:ZONE,hour:"2-digit",minute:"2-digit"}) + " Uhr";
+  }
+  function zwei(n){ return (n<10?"0":"")+n; }
+  function felderSetzen(iso){
+    var d = new Date(iso);
+    $("datum").value = d.getFullYear() + "-" + zwei(d.getMonth()+1) + "-" + zwei(d.getDate());
+    $("zeit").value = zwei(d.getHours()) + ":" + zwei(d.getMinutes());
+  }
+  function anzeigen(){
+    if (!aktuell || !aktuell.start) { $("aStart").textContent = "noch nicht festgelegt"; return; }
+    $("aStart").textContent = zeigeDatum(aktuell.start);
+    $("aTitel").textContent = aktuell.titel || "automatisch („seit dem …“)";
+    $("aGeaendert").textContent = aktuell.aktualisiert ? zeigeDatum(aktuell.aktualisiert) : "–";
+  }
+  setInterval(function(){
+    if (!aktuell || !aktuell.start) return;
+    var t = Math.max(0, (Date.now() - Date.parse(aktuell.start)) / 1000) * PRO_SEK_MEER;
+    $("aMeer").textContent = t.toLocaleString("de-DE",{minimumFractionDigits:3,maximumFractionDigits:3}) + " Tonnen";
+  }, 100);
+
+  function laden(){
+    fetch("/api/config", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(k){
+      aktuell = k; anzeigen();
+      if (k.start) felderSetzen(k.start); else felderSetzen(new Date().toISOString());
+      $("titel").value = k.titel || "";
+      vorschau();
+    }).catch(function(){ $("aStart").textContent = "Server nicht erreichbar"; });
+  }
+
+  function gewaehlt(){
+    var d = $("datum").value, z = $("zeit").value || "00:00";
+    if (!d) return null;
+    var dt = new Date(d + "T" + z);           // Uhrzeit dieses PCs (Deutschland)
+    return isNaN(dt) ? null : dt;
+  }
+  function vorschau(){
+    var dt = gewaehlt();
+    var t = $("titel").value.trim();
+    $("vorschau").textContent = dt ? "Auf dem Fernseher steht dann: „" + (t || ("seit dem " + dt.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"}) + (dt.getHours()||dt.getMinutes() ? ", " + zwei(dt.getHours()) + ":" + zwei(dt.getMinutes()) + " Uhr" : ""))) + "“" : "";
+  }
+  ["datum","zeit","titel"].forEach(function(id){ $(id).addEventListener("input", vorschau); });
+
+  // Passwort auf diesem PC merken (nur im Browser dieses PCs)
+  try { $("pw").value = localStorage.getItem("plastikuhr-pw") || ""; } catch(e){}
+
+  function meldung(text, ok){ var m = $("meldung"); m.textContent = text; m.className = "meldung " + (ok ? "ok" : "fehler"); }
+
+  function speichern(dt){
+    if (!dt) { meldung("Bitte ein gültiges Datum eingeben.", false); return; }
+    if (dt.getTime() > Date.now() + 366*86400000) { meldung("Das Datum liegt mehr als ein Jahr in der Zukunft.", false); return; }
+    var pw = $("pw").value;
+    if (!pw) { meldung("Bitte das Passwort eingeben.", false); $("pw").focus(); return; }
+    $("speichern").disabled = $("jetzt").disabled = true;
+    fetch("/api/config", {method:"POST", headers:{"content-type":"application/json"},
+      body: JSON.stringify({start: dt.toISOString(), titel: $("titel").value.trim(), passwort: pw})})
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+    .then(function(e){
+      if (!e.ok) { meldung(e.j.fehler || "Speichern fehlgeschlagen.", false); return; }
+      try { localStorage.setItem("plastikuhr-pw", pw); } catch(x){}
+      aktuell = e.j; anzeigen(); felderSetzen(e.j.start); vorschau();
+      meldung("Gespeichert. Der Fernseher übernimmt das innerhalb einer Minute.", true);
+    })
+    .catch(function(){ meldung("Keine Verbindung zum Server.", false); })
+    .then(function(){ $("speichern").disabled = $("jetzt").disabled = false; });
+  }
+
+  $("form").addEventListener("submit", function(ev){ ev.preventDefault(); speichern(gewaehlt()); });
+  $("jetzt").addEventListener("click", function(){
+    if (confirm("Den Zähler wirklich ab jetzt neu zählen lassen?")) speichern(new Date());
+  });
+
+  laden();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plastik-Uhr</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#041c32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z' fill='%2300c2d1'/%3E%3Ccircle cx='26' cy='42' r='4' fill='%23ff6b4a'/%3E%3Ccircle cx='38' cy='36' r='2.5' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";src:url("/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --navy:#041c32; --deep:#06294a; --teal:#00c2d1; --coral:#ff6b4a; --sun:#ffd166; --lila:#a98bff;
+  --hell:#d4e7f3; --gedimmt:#8fb0c8;
+  /* Grundmaß: passt sich jeder Bildschirmgröße an (16:9 und andere) */
+  --u:min(1vh, .5625vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--navy)}
+body{font-family:"Inter","Segoe UI",system-ui,Roboto,Arial,sans-serif;color:#fff;cursor:none;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse at 50% -10%,#0d5e8c 0%,var(--deep) 45%,var(--navy) 100%);
+  user-select:none}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+#partikel{position:fixed;inset:0;width:100%;height:100%}
+
+.buehne{position:relative;z-index:2;height:100vh;display:flex;flex-direction:column;align-items:center;
+  padding:calc(var(--u)*4) calc(var(--u)*6) 0;text-align:center}
+
+/* Kopfzeile */
+.kopf{width:100%;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:calc(var(--u)*1.2);font-weight:800;font-size:calc(var(--u)*3);letter-spacing:.01em}
+.logo svg{width:calc(var(--u)*4);height:calc(var(--u)*4)}
+.live{display:flex;align-items:center;gap:calc(var(--u)*1.2);font-weight:700;font-size:calc(var(--u)*2.2);letter-spacing:.18em;color:var(--hell)}
+.live i{width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(255,107,74,.7);animation:puls 2s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 calc(var(--u)*1.6) rgba(255,107,74,0)}100%{box-shadow:0 0 0 0 rgba(255,107,74,0)}}
+
+/* Hauptzähler */
+.mitte{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--u)*2) 0}
+.frage{font-size:calc(var(--u)*4.4);font-weight:800;line-height:1.2}
+.seit{margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*2.6);color:var(--hell);font-weight:500}
+.zahl{margin-top:calc(var(--u)*3);font-weight:850;line-height:1;letter-spacing:-.02em;white-space:nowrap;
+  font-size:calc(var(--u)*15)}
+.zahl .ganz{background:linear-gradient(180deg,#fff 35%,#9fe9f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zahl .rest{font-size:.42em;color:var(--teal);font-weight:700;letter-spacing:0}
+.zahl .einh{font-size:.3em;color:var(--teal);font-weight:700;margin-left:.3em;letter-spacing:0}
+.rate{display:inline-block;margin-top:calc(var(--u)*2.4);padding:calc(var(--u)*.9) calc(var(--u)*2.6);border-radius:999px;
+  background:rgba(0,194,209,.14);border:1px solid rgba(0,194,209,.45);font-size:calc(var(--u)*2.6);font-weight:600;color:#e6fbfd}
+.rate b{color:var(--sun)}
+
+/* Nebenzähler */
+.reihe{margin-top:calc(var(--u)*5.5);width:100%;max-width:calc(var(--u)*165);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2.4)}
+.kachel{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:calc(var(--u)*2);
+  padding:calc(var(--u)*2.4) calc(var(--u)*2.8);border-top:calc(var(--u)*.6) solid var(--farbe)}
+.kachel h2{font-size:calc(var(--u)*2.3);font-weight:700;color:var(--hell);line-height:1.25}
+.kachel .wert{margin-top:calc(var(--u)*1);font-size:calc(var(--u)*5.6);font-weight:800;white-space:nowrap;line-height:1.1}
+.kachel .wert .rest{font-size:.55em;color:var(--farbe);font-weight:700}
+.kachel .wert .einh{font-size:.45em;color:var(--gedimmt);font-weight:700;margin-left:.25em}
+.kachel p{margin-top:calc(var(--u)*.6);font-size:calc(var(--u)*1.9);color:var(--gedimmt)}
+
+/* Merksatz */
+.merk{margin-bottom:calc(var(--u)*12);min-height:calc(var(--u)*9);display:flex;align-items:center;justify-content:center;
+  max-width:calc(var(--u)*150);font-size:calc(var(--u)*3.3);font-weight:600;line-height:1.3;color:#fff;transition:opacity .9s}
+.merk.weg{opacity:0}
+.merk b{color:var(--sun);font-weight:800}
+
+.quelle{position:fixed;z-index:3;left:0;right:0;bottom:calc(var(--u)*1.6);text-align:center;font-size:calc(var(--u)*1.5);color:#4d6b83}
+
+.wellen{position:fixed;left:0;bottom:-2px;width:100%;height:calc(var(--u)*12);z-index:1}
+.wellen use{animation:welle 18s linear infinite}
+.wellen use:nth-of-type(1){animation-duration:24s;fill:rgba(0,194,209,.10)}
+.wellen use:nth-of-type(2){animation-duration:17s;animation-delay:-4s;fill:rgba(0,194,209,.16)}
+.wellen use:nth-of-type(3){animation-duration:12s;animation-delay:-2s;fill:#05233d}
+@keyframes welle{from{transform:translateX(-90px)}to{transform:translateX(85px)}}
+</style>
+</head>
+<body>
+<canvas id="partikel" aria-hidden="true"></canvas>
+
+<main class="buehne">
+  <div class="kopf">
+    <div class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z" fill="#00c2d1"/><circle cx="26" cy="42" r="4" fill="#ff6b4a"/><circle cx="38" cy="36" r="2.5" fill="#ffd166"/></svg>
+      Plastik-Uhr
+    </div>
+    <div class="live"><i></i>LIVE</div>
+  </div>
+
+  <div class="mitte">
+  <section class="haupt">
+    <h1 class="frage">So viel Plastik ist in die Weltmeere gelangt</h1>
+    <p class="seit" id="seit">&nbsp;</p>
+    <div class="zahl num" id="zMeer">0</div>
+    <div class="rate">Jede Sekunde kommen rund <b>350 kg</b> dazu</div>
+  </section>
+
+  <section class="reihe">
+    <article class="kachel" style="--farbe:var(--coral)">
+      <h2>Mikroplastik ins Meer</h2>
+      <div class="wert num" id="zMikro">0</div>
+      <p>kleiner als 5 mm, kaum zu sehen</p>
+    </article>
+    <article class="kachel" style="--farbe:var(--sun)">
+      <h2>Plastik in die Umwelt insgesamt</h2>
+      <div class="wert num" id="zUmwelt">0</div>
+      <p>in Böden, Flüsse und Meere</p>
+    </article>
+    <article class="kachel" style="--farbe:var(--lila)">
+      <h2>Plastik neu produziert</h2>
+      <div class="wert num" id="zProd">0</div>
+      <p>weltweit, im selben Zeitraum</p>
+    </article>
+  </section>
+  </div>
+
+  <div class="merk"><span id="merk">&nbsp;</span></div>
+</main>
+
+<svg class="wellen" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
+  <defs><path id="w" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+  <use href="#w" x="48" y="0"/><use href="#w" x="48" y="3"/><use href="#w" x="48" y="7"/>
+</svg>
+<div class="quelle">Hochrechnung aus Jahresschätzungen · Quellen: Pew &amp; SYSTEMIQ 2020 · IUCN 2017 · OECD 2022 · Plastics Europe 2025</div>
+
+<script>
+(function(){
+  "use strict";
+  var JAHR_S = 31557600;                    // 365,25 Tage in Sekunden
+  var PRO_SEK = {                           // Tonnen pro Sekunde (Jahreswert / JAHR_S)
+    meer:   11e6   / JAHR_S,                // Pew & SYSTEMIQ 2020: 11 Mio. t/Jahr ins Meer
+    mikro:  1.5e6  / JAHR_S,                // IUCN 2017: 1,5 Mio. t/Jahr primäres Mikroplastik ins Meer
+    umwelt: 22e6   / JAHR_S,                // OECD 2022 (Daten 2019): 22 Mio. t/Jahr in die Umwelt
+    prod:   430.9e6/ JAHR_S                 // Plastics Europe 2025: 430,9 Mio. t (2024)
+  };
+  var ZONE = "Europe/Berlin";
+  var SPEICHER = "plastikuhr-konfig";
+
+  // ---------- Startzeitpunkt: kommt vom Server (Einstellungsseite am PC) ----------
+  var konfig = null;
+  try { konfig = JSON.parse(localStorage.getItem(SPEICHER)); } catch(e){}
+  if (!konfig || !konfig.start) {
+    // Notlösung, bis der Server erreichbar ist: erster Aufruf auf diesem Gerät
+    konfig = { start: new Date().toISOString(), titel: "", notfall: true };
+  }
+  var start = Date.parse(konfig.start);
+
+  function seitText(){
+    var el = document.getElementById("seit");
+    if (konfig.titel) { el.textContent = konfig.titel; return; }
+    var d = new Date(start);
+    var datum = d.toLocaleDateString("de-DE",{timeZone:ZONE,day:"numeric",month:"long",year:"numeric"});
+    var zeit = d.toLocaleTimeString("de-DE",{timeZone:ZONE,hour:"2-digit",minute:"2-digit"});
+    el.textContent = "seit dem " + datum + (zeit === "00:00" ? "" : ", " + zeit + " Uhr");
+  }
+
+  function konfigHolen(){
+    fetch("/api/config", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(k){
+      if (!k || !k.start || isNaN(Date.parse(k.start))) return;
+      konfig = { start: k.start, titel: k.titel || "" };
+      start = Date.parse(k.start);
+      try { localStorage.setItem(SPEICHER, JSON.stringify(konfig)); } catch(e){}
+      seitText(); merkZeigen(merkIndex, true);
+    }).catch(function(){});
+  }
+
+  // ---------- Zahlen formatieren: Ganzzahl groß, Nachkommastellen klein ----------
+  function teile(t, stellen){
+    var s = t.toLocaleString("de-DE",{minimumFractionDigits:stellen,maximumFractionDigits:stellen});
+    var i = s.lastIndexOf(",");
+    return stellen ? [s.slice(0,i), s.slice(i)] : [s, ""];
+  }
+  function setze(el, t, stellen){
+    var p = teile(t, stellen);
+    el.innerHTML = '<span class="ganz">' + p[0] + '</span><span class="rest">' + p[1] + '</span><span class="einh">t</span>';
+  }
+  var zMeer = document.getElementById("zMeer"), zMikro = document.getElementById("zMikro"),
+      zUmwelt = document.getElementById("zUmwelt"), zProd = document.getElementById("zProd");
+
+  function sekunden(){ return Math.max(0, (Date.now() - start) / 1000); }
+  function tick(){
+    var s = sekunden();
+    setze(zMeer,   PRO_SEK.meer   * s, 3);
+    setze(zMikro,  PRO_SEK.mikro  * s, 2);
+    setze(zUmwelt, PRO_SEK.umwelt * s, 2);
+    setze(zProd,   PRO_SEK.prod   * s, 1);
+    setTimeout(tick, 50);
+  }
+
+  // ---------- Wechselnde Merksätze ----------
+  function ganz(n){ return Math.round(n).toLocaleString("de-DE"); }
+  var MERK = [
+    function(){ return "Das sind schon <b>" + ganz(PRO_SEK.meer*sekunden()*1000/0.025) + "</b> PET-Flaschen (je 25 g)."; },
+    function(){ return "Jede <b>Minute</b> gelangen rund <b>" + ganz(PRO_SEK.meer*60) + " Tonnen</b> Plastik ins Meer."; },
+    function(){ return "Die größten Quellen für Mikroplastik im Meer: <b>Waschen von Kunstfaser-Kleidung</b> und <b>Reifenabrieb</b>."; },
+    function(){ return "Mikroplastik ist <b>kleiner als 5 Millimeter</b>. Ist es einmal im Meer, lässt es sich kaum zurückholen."; },
+    function(){ return "Weltweit werden pro Jahr rund <b>431 Millionen Tonnen</b> Plastik hergestellt."; },
+    function(){ return "Jede <b>Stunde</b> gelangen rund <b>" + ganz(PRO_SEK.meer*3600) + " Tonnen</b> Plastik ins Meer."; }
+  ];
+  var merk = document.getElementById("merk"), merkBox = merk.parentNode, merkIndex = 0;
+  function merkZeigen(i, sofort){
+    if (sofort) { merk.innerHTML = MERK[i](); return; }
+    merkBox.classList.add("weg");
+    setTimeout(function(){ merk.innerHTML = MERK[i](); merkBox.classList.remove("weg"); }, 900);
+  }
+  setInterval(function(){ merkIndex = (merkIndex + 1) % MERK.length; merkZeigen(merkIndex); }, 12000);
+
+  // ---------- Partikel ----------
+  var cv = document.getElementById("partikel"), cx = cv.getContext("2d"), teileP = [], W, H;
+  var farben = ["#00c2d1","#ff6b4a","#ffd166","#ffffff","#9fe9f0"];
+  function groesse(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.min(260, Math.round(W*H/9000)), k = Math.max(1, H/900); teileP = [];
+    for (var i=0;i<n;i++) teileP.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.4+.6)*k,v:(Math.random()*.25+.05)*k,d:Math.random()*6.3,c:farben[i%farben.length],a:Math.random()*.45+.12});
+  }
+  function malen(){
+    cx.clearRect(0,0,W,H);
+    for (var i=0;i<teileP.length;i++){
+      var p = teileP[i];
+      p.y -= p.v; p.d += .01; p.x += Math.sin(p.d)*.25; if (p.y < -5){ p.y = H+5; p.x = Math.random()*W; }
+      cx.globalAlpha = p.a; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.2832); cx.fill();
+    }
+    requestAnimationFrame(malen);
+  }
+  addEventListener("resize", groesse);
+
+  // ---------- Dauerbetrieb am Fernseher ----------
+  // Bildschirm wach halten, wo der Browser das kann
+  function wach(){ if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(function(){}); }
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) wach(); });
+  // Alle 6 Stunden neu laden (holt Updates), aber nur wenn die Seite erreichbar ist
+  setInterval(function(){
+    fetch("/", {cache:"no-store", method:"HEAD"}).then(function(r){ if (r.ok) location.reload(); }).catch(function(){});
+  }, 6*3600*1000);
+
+  seitText(); merkZeigen(0, true); groesse(); malen(); tick(); wach();
+  konfigHolen(); setInterval(konfigHolen, 60000);
+})();
+</script>
+</body>
+</html>
