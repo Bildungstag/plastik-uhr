@@ -93,12 +93,9 @@ body.ruhig, body.ruhig *{cursor:none !important}
 .band .w-clip{position:absolute;inset:0;overflow:hidden}
 .band .w-vorne{z-index:2}
 /* Plastikflasche, die alle paar Minuten auf der Welle durchs Bild treibt */
-.schwimmer{position:absolute;left:0;bottom:calc(var(--u)*1);width:calc(var(--u)*13);height:calc(var(--u)*5.2);z-index:1;opacity:0;pointer-events:none;will-change:transform}
-.schwimmer.los{animation:treiben 50s linear forwards}
-.schwimmer img{display:block;width:100%;height:100%;object-fit:contain;animation:schaukeln 4.2s ease-in-out infinite alternate;
+.schwimmer{position:absolute;left:0;top:0;width:calc(var(--u)*13);height:calc(var(--u)*5.2);z-index:1;opacity:0;pointer-events:none;will-change:transform}
+.schwimmer img{display:block;width:100%;height:100%;object-fit:contain;
   filter:drop-shadow(0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.25))}
-@keyframes treiben{0%{opacity:1;transform:translateX(calc(100vw + var(--u)*2))}100%{opacity:1;transform:translateX(calc(var(--u)*-15))}}
-@keyframes schaukeln{from{transform:translateY(calc(var(--u)*-.6)) rotate(-7deg)}to{transform:translateY(calc(var(--u)*.6)) rotate(6deg)}}
 .band .welle svg{position:absolute;left:0;bottom:0;width:200%;height:100%;display:block}
 .band .welle .hinten{opacity:.45;animation:gleiten 38s linear infinite reverse}
 .band .welle .vorne{animation:gleiten 26s linear infinite}
@@ -299,7 +296,36 @@ body.ruhig, body.ruhig *{cursor:none !important}
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) wach(); });
   // Plastikflasche auf der Welle: nach 15 s das erste Mal, dann alle 3 Minuten
   var schwimmer = document.getElementById("schwimmer");
-  function losschwimmen(){ schwimmer.classList.remove("los"); void schwimmer.offsetWidth; schwimmer.classList.add("los"); }
+  // Die Flasche folgt der vorderen Welle: Höhe und Neigung werden in jedem Bild aus der Wellenform berechnet.
+  // Wellenform (siehe SVG .vorne): viewBox 1600×80, Grundlinie 48, Ausschlag 22, Halbwelle 200 Einheiten (Q/T-Kette).
+  var welleBox = document.querySelector(".band .welle"), vorneSvg = document.querySelector(".band .welle .vorne");
+  var FAHRT_MS = 50000, WELLE_MS = 26000, fahrtStart = null;
+  function wellenZeit(){
+    try { var a = vorneSvg.getAnimations && vorneSvg.getAnimations()[0]; if (a && a.currentTime != null) return a.currentTime; } catch(e){}
+    return performance.now();
+  }
+  function schritt(jetzt){
+    if (fahrtStart === null) return;
+    var p = (jetzt - fahrtStart) / FAHRT_MS;
+    if (p >= 1) { fahrtStart = null; schwimmer.style.opacity = 0; return; }
+    var W = welleBox.clientWidth, H = welleBox.clientHeight, u = H / 6.5;
+    var bw = schwimmer.offsetWidth, bh = schwimmer.offsetHeight;
+    var x = (W + 2*u) - p * (W + 2*u + bw + 2*u);              // linke Kante: von rechts außen nach links außen
+    var versatz = -((wellenZeit() % WELLE_MS) / WELLE_MS) * W;  // aktuelle Verschiebung der vorderen Welle
+    var sx = 2*W / 1600, sy = H / 80;
+    var xu = ((x + bw/2 - versatz) / sx) % 1600; if (xu < 0) xu += 1600;
+    var k = Math.floor(xu / 200), t = (xu - 200*k) / 200, vz = (k % 2 === 0) ? 1 : -1;
+    var yu = 48 - vz * 22 * 2 * t * (1 - t);                    // Wellenoberfläche unter der Flaschenmitte
+    var steig = -vz * 22 * 2 * (1 - 2*t) / 200 * (sy / sx);     // Steigung dort (Pixel)
+    var winkel = Math.atan(steig) * 180 / Math.PI * 1.6;
+    schwimmer.style.transform = "translate(" + x.toFixed(1) + "px," + (yu*sy - bh*0.62).toFixed(1) + "px) rotate(" + winkel.toFixed(2) + "deg)";
+    requestAnimationFrame(schritt);
+  }
+  function losschwimmen(){
+    var lief = fahrtStart !== null;
+    fahrtStart = performance.now(); schwimmer.style.opacity = 1;
+    if (!lief) requestAnimationFrame(schritt);
+  }
   var sofort = /[?&]flasche/.test(location.search);
   setTimeout(losschwimmen, sofort ? 500 : 15000);
   setInterval(losschwimmen, 180000);
